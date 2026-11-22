@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SnapClass
 
 SnapClass is a Streamlit attendance app with teacher and student portals. Teachers
@@ -59,3 +60,6 @@ Run the standard-library unit tests with:
 ```powershell
 python -m unittest discover -s tests -v
 ```
+=======
+# SmartAtten
+>>>>>>> 93566f909816da061ab13d79d9ecdf9aa1f40d3b
