@@ -32,6 +32,23 @@ Start the app:
 streamlit run app.py
 ```
 
+## Deployment and CI/CD
+
+The production app is hosted on [Streamlit Community Cloud](https://smartatten-sanjana012.streamlit.app/).
+Connect the GitHub repository to the app in Community Cloud and set its deployment
+branch to `main`. Community Cloud redeploys when that branch changes, so it handles
+CD by syncing the connected repository; there is no supported Community Cloud
+deployment action/API for GitHub Actions to invoke.
+
+The GitHub Actions workflow at `.github/workflows/ci.yml` runs on pushes to `main`,
+pull requests targeting `main`, and manual dispatch. It installs the dependencies,
+checks Python syntax/undefined names, and runs tests on Python 3.11. Note that
+Community Cloud deploys from its connected branch independently of the Actions
+result; a failing CI run does not automatically block a Community Cloud deploy.
+
+Configure `SUPABASE_URL` and `SUPABASE_KEY` in the app's Community Cloud secrets
+settings. Keep credentials out of the repository and GitHub workflow files.
+
 ## Supabase data model
 
 The app expects these tables and fields:
